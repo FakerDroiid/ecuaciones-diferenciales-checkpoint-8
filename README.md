@@ -1,75 +1,71 @@
-# EDO separable y aproximación con Euler
+# Solución exacta y método de Euler
 
-Proyecto para el foro del Checkpoint 8 de Ecuaciones Diferenciales.
+En este ejercicio comparo la solución exacta de una ecuación diferencial con los valores que se obtienen usando el método de Euler.
 
-Se estudia el problema de valor inicial
+La ecuación elegida es:
 
 $$
 \frac{dy}{dt}=-2y,\qquad y(0)=1,\qquad 0\leq t\leq 1.
 $$
 
-Puede representar una cantidad que disminuye a una tasa proporcional a su valor, con constante de decaimiento de 2 por unidad de tiempo. Los valores son ilustrativos.
+Representa una cantidad que va disminuyendo a un ritmo proporcional a su valor. Al inicio, esa cantidad vale 1.
 
-## Solución analítica mediante separación de variables
+## Solución exacta
 
-Para una solución con $y\ne 0$, separar e integrar:
+Primero separo las variables e integro ambos lados:
 
 $$
 \frac{dy}{y}=-2\,dt,
-\qquad \ln|y|=-2t+C,
+\qquad \ln|y|=-2t+C_1,
 \qquad y=Ce^{-2t}.
 $$
 
-La condición $y(0)=1$ da $C=1$, de modo que
+Como $y(0)=1$, la constante vale 1. La solución queda:
 
 $$
 \boxed{y(t)=e^{-2t}}.
 $$
 
-El uso de la misma letra $C$ renombra la constante tras exponentiar. La solución de equilibrio $y=0$, excluida al dividir por $y$, se considera por separado; no satisface el dato inicial de este problema.
+La solución $y=0$ se revisa aparte porque al separar se divide entre $y$, pero no cumple la condición inicial de este ejercicio.
 
-La comprobación directa da $y'=-2e^{-2t}=-2y$ y $y(0)=1$.
+Para comprobar el resultado, basta derivarlo: $y'=-2e^{-2t}=-2y$. También se cumple que $y(0)=1$.
 
-## Método de Euler explícito
+## Aproximación con Euler
 
-Con $h=0.2$, $t_n=nh$ y $y_0=1$:
+Uso el intervalo de 0 a 1, con un paso de $h=0.2$. La fórmula es:
 
 $$
 y_{n+1}=y_n+h(-2y_n)=0.6y_n,
 \qquad y_n=0.6^n.
 $$
 
-Se realizan **5 pasos y se obtienen 6 puntos**, incluido el inicial. El código calcula cada instante desde el índice entero, sin incrementar repetidamente una variable de tiempo.
+Empiezo con $y_0=1$ y repito el cálculo cinco veces. Así obtengo seis puntos, contando el inicial.
 
-| n | t | Euler | Exacta | Error absoluto |
+| Paso | t | Euler | Solución exacta | Error absoluto |
 |---|---|---|---|---|
-| 0 | 0.0 | 1.000000000 | 1.000000000 | 0.000000000 |
-| 1 | 0.2 | 0.600000000 | 0.670320046 | 0.070320046 |
-| 2 | 0.4 | 0.360000000 | 0.449328964 | 0.089328964 |
-| 3 | 0.6 | 0.216000000 | 0.301194212 | 0.085194212 |
-| 4 | 0.8 | 0.129600000 | 0.201896518 | 0.072296518 |
-| 5 | 1.0 | 0.077760000 | 0.135335283 | 0.057575283 |
+| 0 | 0.0 | 1.000000 | 1.000000 | 0.000000 |
+| 1 | 0.2 | 0.600000 | 0.670320 | 0.070320 |
+| 2 | 0.4 | 0.360000 | 0.449329 | 0.089329 |
+| 3 | 0.6 | 0.216000 | 0.301194 | 0.085194 |
+| 4 | 0.8 | 0.129600 | 0.201897 | 0.072297 |
+| 5 | 1.0 | 0.077760 | 0.135335 | 0.057575 |
 
-En $t=1$, Euler produce 0.07776 frente al valor exacto aproximado de 0.135335283. El error absoluto final es aproximadamente 0.057575283; el error máximo en los seis puntos es aproximadamente 0.089328964. En este ejemplo Euler predice un decaimiento más rápido. El factor 0.6 está dentro del intervalo de estabilidad $|1-2h|<1$, pero estabilidad no significa error pequeño.
+Los valores de la tabla están redondeados a seis decimales. El error absoluto es la diferencia, en valor absoluto, entre Euler y la solución exacta.
 
-## Ejecución
+Al llegar a $t=1$, Euler da 0.07776 y la solución exacta es aproximadamente 0.135335. El error es de 0.057575. En este caso, Euler hace que la cantidad disminuya más rápido de lo que indica la solución exacta. Reducir el paso ayudaría a mejorar la aproximación, aunque habría que hacer más cálculos.
 
-Se requiere Python 3; no se necesitan paquetes externos.
+## Cómo ejecutar el programa
+
+Solo hace falta Python 3. No es necesario instalar librerías.
 
 ```sh
 python euler.py
 ```
 
-Para guardar o regenerar la tabla:
+Para guardar los resultados en un archivo CSV:
 
 ```sh
 python euler.py --csv resultados.csv
 ```
 
-El programa comprueba el número de puntos, los extremos del intervalo y la recurrencia $y_n=0.6^n$, además de imprimir la tabla y los errores. La solución exacta sirve como referencia para evaluar la aproximación.
-
-## Archivos
-
-- `euler.py`: implementación y comprobaciones locales.
-- `resultados.csv`: resultados de la ejecución incluida.
-- `.gitignore`: exclusiones habituales de archivos temporales de Python.
+El código está en `euler.py` y la tabla completa está en `resultados.csv`.
